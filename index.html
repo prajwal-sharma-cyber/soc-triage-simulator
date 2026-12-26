@@ -1,0 +1,13 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SOC Triage Simulator</title><style>body{font-family:system-ui;background:#0b1220;color:#e2e8f0;padding:24px}main{max-width:720px;margin:auto}button{display:block;width:100%;text-align:left;margin:8px 0;padding:14px;border-radius:10px;font-size:1rem;cursor:pointer}</style></head><body><main>
+<h1>🛡️ SOC Triage Simulator</h1><p>You're the analyst. Pick the best action for each alert.</p><div id="app"></div>
+<script>
+const S=[["4625 burst then success","40 failed logons, then success from new IP.",[["Close as typo",0,"Success after burst = compromise signal."],["Disable account, reset, hunt IP, escalate",10,"Contain first."],["Watch for a day",2,"Too slow."]]],
+["Phishing click","User entered credentials on lookalike SSO page.",[["Reset password, revoke sessions, check mailbox rules",10,"Credentials burned; kill persistence."],["Warn user only",0,"Attacker may be in."],["Delete email only",3,"Doesn't fix account."]]],
+["Impossible travel","Melbourne 9:00 → Berlin 9:40.",[["Check VPN egress first",8,"Verify benign cause."],["Ignore",0,"Impossible journey."],["Wipe laptop now",2,"Disproportionate."]]],
+["MFA fatigue","18 pushes, user approved last one.",[["Treat as compromise, reset + revoke",10,"Approval = attack succeeded."],["Close, user approved",0,"That's the attack."],["Awareness email later",2,"Contain now."]]]];
+let i=0,score=0;const app=document.getElementById("app");
+function show(){if(i>=S.length){app.innerHTML=`<h2>Debrief: ${score}/${S.length*10}</h2><p>${score>=30?"SOC-ready 🏆":score>=20?"Getting there 🙂":"Keep practising 📚"}</p>`;return;}
+const[t,a,opts]=S[i];app.innerHTML=`<h2>${i+1}. ${t}</h2><p>${a}</p>`+opts.map((o,j)=>`<button onclick="pick(${j})">${o[0]}</button>`).join("")+`<p id="fb"></p>`;}
+function pick(j){const o=S[i][2][j];score+=o[1];document.getElementById("fb").textContent=`+${o[1]} — ${o[2]}`;setTimeout(()=>{i++;show();},1600);}
+show();
+</script></main></body></html>
