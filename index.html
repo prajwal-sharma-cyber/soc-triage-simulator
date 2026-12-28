@@ -4,9 +4,11 @@
 const S=[["4625 burst then success","40 failed logons, then success from new IP.",[["Close as typo",0,"Success after burst = compromise signal."],["Disable account, reset, hunt IP, escalate",10,"Contain first."],["Watch for a day",2,"Too slow."]]],
 ["Phishing click","User entered credentials on lookalike SSO page.",[["Reset password, revoke sessions, check mailbox rules",10,"Credentials burned; kill persistence."],["Warn user only",0,"Attacker may be in."],["Delete email only",3,"Doesn't fix account."]]],
 ["Impossible travel","Melbourne 9:00 → Berlin 9:40.",[["Check VPN egress first",8,"Verify benign cause."],["Ignore",0,"Impossible journey."],["Wipe laptop now",2,"Disproportionate."]]],
-["MFA fatigue","18 pushes, user approved last one.",[["Treat as compromise, reset + revoke",10,"Approval = attack succeeded."],["Close, user approved",0,"That's the attack."],["Awareness email later",2,"Contain now."]]]];
+["MFA fatigue","18 pushes, user approved last one.",[["Treat as compromise, reset + revoke",10,"Approval = attack succeeded."],["Close, user approved",0,"That's the attack."],["Awareness email later",2,"Contain now."]]],
+["Mailbox forwarding rule","Hidden rule forwards every invoice email externally; user knows nothing about it.",[["Delete rule, reset password, revoke sessions, hunt for more",10,"Forwarding rules are persistence (T1114.003)."],["Delete the rule and close",4,"Attacker may still be signed in."],["Ask user, wait for reply",1,"Invoices leak while you wait."]]],
+["Ransomware note","Files renamed on the shared drive, ransom note present, encryption may still be running.",[["Isolate server, preserve evidence, escalate to IR, check backups",10,"Stop the spread, recover from clean backups (T1486)."],["Reboot and see if files come back",0,"Destroys evidence, decrypts nothing."],["Pay the ransom fast",0,"No guarantee, funds criminals."]]]];
 let i=0,score=0;const app=document.getElementById("app");
-function show(){if(i>=S.length){app.innerHTML=`<h2>Debrief: ${score}/${S.length*10}</h2><p>${score>=30?"SOC-ready 🏆":score>=20?"Getting there 🙂":"Keep practising 📚"}</p>`;return;}
+function show(){if(i>=S.length){app.innerHTML=`<h2>Debrief: ${score}/58</h2><p>${score>=46?"SOC-ready 🏆":score>=29?"Getting there 🙂":"Keep practising 📚"}</p>`;return;}
 const[t,a,opts]=S[i];app.innerHTML=`<h2>${i+1}. ${t}</h2><p>${a}</p>`+opts.map((o,j)=>`<button onclick="pick(${j})">${o[0]}</button>`).join("")+`<p id="fb"></p>`;}
 function pick(j){const o=S[i][2][j];score+=o[1];document.getElementById("fb").textContent=`+${o[1]} — ${o[2]}`;setTimeout(()=>{i++;show();},1600);}
 show();

@@ -1,1 +1,134 @@
-[{"alert":"40 failed logons for j.smith in 5 min, then a successful logon from a new IP.","id":"brute-force-success","options":[{"action":"Close as user typo","points":0,"why":"Success after a burst is a compromise signal, not a typo."},{"action":"Disable account, force reset, hunt source IP, escalate","points":10,"why":"Contain first, then investigate scope."},{"action":"Wait and watch for a day","points":2,"why":"Too slow — attacker may already be in."}],"title":"4625 burst then 4624 success"},{"alert":"User entered credentials on a lookalike SSO page 10 minutes ago.","id":"phishing-click","options":[{"action":"Reset password, revoke sessions, check mailbox rules","points":10,"why":"Credentials are burned; sessions and persistence must go too."},{"action":"Tell user to be careful next time","points":0,"why":"Attacker likely already has access."},{"action":"Delete the email only","points":3,"why":"Helps others, doesn't fix this account."}],"title":"User clicked phishing link"},{"alert":"Sign-in Melbourne 9:00, then Berlin 9:40, same account.","id":"impossible-travel","options":[{"action":"Check if corporate VPN egress explains it","points":8,"why":"Verify benign cause before declaring compromise."},{"action":"Ignore, users travel","points":0,"why":"40 minutes Melbourne→Berlin is impossible."},{"action":"Immediately wipe laptop","points":2,"why":"Disproportionate before basic checks."}],"title":"Impossible travel"},{"alert":"18 MFA pushes in 3 minutes; user approved the last one to stop them.","id":"mfa-fatigue","options":[{"action":"Treat as compromise: reset, revoke sessions, educate user","points":10,"why":"Approval during a burst = likely attacker in."},{"action":"Close, user approved so it's legit","points":0,"why":"That approval is the attack succeeding."},{"action":"Send awareness email next week","points":2,"why":"Useful later, containment now."}],"title":"MFA push bombing"}]
+[
+  {
+    "alert": "40 failed logons for j.smith in 5 min, then a successful logon from a new IP.",
+    "id": "brute-force-success",
+    "options": [
+      {
+        "action": "Close as user typo",
+        "points": 0,
+        "why": "Success after a burst is a compromise signal, not a typo."
+      },
+      {
+        "action": "Disable account, force reset, hunt source IP, escalate",
+        "points": 10,
+        "why": "Contain first, then investigate scope."
+      },
+      {
+        "action": "Wait and watch for a day",
+        "points": 2,
+        "why": "Too slow \u2014 attacker may already be in."
+      }
+    ],
+    "title": "4625 burst then 4624 success"
+  },
+  {
+    "alert": "User entered credentials on a lookalike SSO page 10 minutes ago.",
+    "id": "phishing-click",
+    "options": [
+      {
+        "action": "Reset password, revoke sessions, check mailbox rules",
+        "points": 10,
+        "why": "Credentials are burned; sessions and persistence must go too."
+      },
+      {
+        "action": "Tell user to be careful next time",
+        "points": 0,
+        "why": "Attacker likely already has access."
+      },
+      {
+        "action": "Delete the email only",
+        "points": 3,
+        "why": "Helps others, doesn't fix this account."
+      }
+    ],
+    "title": "User clicked phishing link"
+  },
+  {
+    "alert": "Sign-in Melbourne 9:00, then Berlin 9:40, same account.",
+    "id": "impossible-travel",
+    "options": [
+      {
+        "action": "Check if corporate VPN egress explains it",
+        "points": 8,
+        "why": "Verify benign cause before declaring compromise."
+      },
+      {
+        "action": "Ignore, users travel",
+        "points": 0,
+        "why": "40 minutes Melbourne\u2192Berlin is impossible."
+      },
+      {
+        "action": "Immediately wipe laptop",
+        "points": 2,
+        "why": "Disproportionate before basic checks."
+      }
+    ],
+    "title": "Impossible travel"
+  },
+  {
+    "alert": "18 MFA pushes in 3 minutes; user approved the last one to stop them.",
+    "id": "mfa-fatigue",
+    "options": [
+      {
+        "action": "Treat as compromise: reset, revoke sessions, educate user",
+        "points": 10,
+        "why": "Approval during a burst = likely attacker in."
+      },
+      {
+        "action": "Close, user approved so it's legit",
+        "points": 0,
+        "why": "That approval is the attack succeeding."
+      },
+      {
+        "action": "Send awareness email next week",
+        "points": 2,
+        "why": "Useful later, containment now."
+      }
+    ],
+    "title": "MFA push bombing"
+  },
+  {
+    "id": "mailbox-forwarding-rule",
+    "title": "Hidden mailbox forwarding rule",
+    "alert": "A mailbox rule silently forwards every invoice email to an external address; created 2 days ago, user knows nothing about it.",
+    "options": [
+      {
+        "action": "Delete the rule, reset password, revoke sessions, hunt for other rules and logons",
+        "points": 10,
+        "why": "Forwarding rules are persistence (T1114.003); remove rule and the access that created it."
+      },
+      {
+        "action": "Delete the rule and close the ticket",
+        "points": 4,
+        "why": "Rule gone, but the attacker who made it may still be signed in."
+      },
+      {
+        "action": "Ask the user if they meant to set it up, wait for reply",
+        "points": 1,
+        "why": "Invoices are leaking while you wait."
+      }
+    ]
+  },
+  {
+    "id": "ransomware-note",
+    "title": "Ransomware note on a file server",
+    "alert": "Users report files renamed with a new extension and a ransom note on the shared drive; encryption may still be running.",
+    "options": [
+      {
+        "action": "Isolate the server from the network, preserve evidence, escalate to IR, check backups",
+        "points": 10,
+        "why": "Stop the spread first, then recover from clean backups (T1486)."
+      },
+      {
+        "action": "Reboot the server and see if files come back",
+        "points": 0,
+        "why": "Reboot destroys volatile evidence and does not decrypt anything."
+      },
+      {
+        "action": "Pay the ransom quickly to minimise downtime",
+        "points": 0,
+        "why": "No guarantee of decryption, funds criminals, may breach policy/law."
+      }
+    ]
+  }
+]
