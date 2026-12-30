@@ -130,5 +130,49 @@
         "why": "No guarantee of decryption, funds criminals, may breach policy/law."
       }
     ]
+  },
+  {
+    "id": "dormant-account",
+    "title": "Dormant account wakes up",
+    "alert": "An account unused for 6 months just passed MFA from a new device in another country.",
+    "options": [
+      {
+        "action": "Verify with manager/HR, disable pending confirmation, revoke sessions",
+        "points": 10,
+        "why": "Dormant-account takeover is common (T1078); confirm a human reason before trusting it."
+      },
+      {
+        "action": "Close it, MFA passed so identity is proven",
+        "points": 0,
+        "why": "MFA can be phished or SIM-swapped; dormancy + new country is the signal."
+      },
+      {
+        "action": "Email the user and wait a week",
+        "points": 2,
+        "why": "Too slow if it is a takeover."
+      }
+    ]
+  },
+  {
+    "id": "shadow-copy-deletion",
+    "title": "Shadow copies being deleted",
+    "alert": "EDR shows vssadmin delete shadows running on a file server at 2am; no change ticket.",
+    "options": [
+      {
+        "action": "Isolate the server, preserve evidence, escalate to IR immediately",
+        "points": 10,
+        "why": "Recovery inhibition (T1490) usually precedes encryption by minutes."
+      },
+      {
+        "action": "Watch until morning shift",
+        "points": 0,
+        "why": "By morning the backups and files may both be gone."
+      },
+      {
+        "action": "Reboot the server to stop the command",
+        "points": 3,
+        "why": "May interrupt it, but destroys volatile evidence; isolation is cleaner."
+      }
+    ]
   }
 ]

@@ -1,8 +1,8 @@
 # Scenario pack
 
-Six fictional SOC alerts. Pick the best action for each; every option
-carries points and a debrief explaining why. Max score 58 (impossible-travel best answer scores 8) — 46+ is
-"SOC-ready", 29+ is "Getting there".
+Eight fictional SOC alerts. Pick the best action for each; every option
+carries points and a debrief explaining why. Max score 78 (impossible-travel best answer scores 8) — 62+ is
+"SOC-ready", 39+ is "Getting there".
 
 | # | Scenario | Teaches | MITRE |
 |---|---|---|---|
@@ -20,3 +20,5 @@ carries points and a debrief explaining why. Max score 58 (impossible-travel bes
 - Tests: `python3 -m pytest tests/`
 
 Defensive/educational only; all scenarios are fictional.
+| 7 | Dormant account wakes up | Verify a human reason; MFA alone is not proof | T1078 |
+| 8 | Shadow copies being deleted | Recovery inhibition precedes encryption; isolate now | T1490 |
