@@ -1,6 +1,6 @@
 # 🛡️ SOC Triage Simulator
 
-Interactive game: you're the SOC analyst. Triage 8 alerts (brute-force success, phishing click, impossible travel, MFA fatigue, hidden mailbox forwarding rule, dormant-account reactivation, shadow-copy deletion, ransomware note), choose actions, get scored with a debrief.
+Interactive game: you're the SOC analyst. Triage 10 alerts (brute-force success, phishing click, impossible travel, MFA fatigue, hidden mailbox forwarding rule, dormant-account reactivation, shadow-copy deletion, ransomware note, LSASS credential dumping, MFA method downgrade), choose actions, get scored with a debrief.
 
 ## How to access this project
 
@@ -17,7 +17,10 @@ Interactive game: you're the SOC analyst. Triage 8 alerts (brute-force success, 
 - Scenario data: `data/scenarios.json`; scoring engine: `src/engine.py`; tests: `python3 -m pytest tests/`
 - Scenario guide with MITRE mapping: [docs/scenarios.md](docs/scenarios.md)
 
-Sample debrief: `Debrief: 70/78 — SOC-ready 🏆`
+Sample debrief: `Debrief: 88/98 — SOC-ready 🏆`
 
 Defensive/educational only, fictional scenarios.
 Topics: `soc`, `incident-response`, `game`, `mitre-attack`, `python`
+
+New on 1 Jan 2027: LSASS credential-dumping (T1003.001) and MFA
+method-downgrade (T1556.006) scenarios — 10 alerts, max score 98.

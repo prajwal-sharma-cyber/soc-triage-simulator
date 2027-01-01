@@ -1,8 +1,8 @@
 # Scenario pack
 
-Eight fictional SOC alerts. Pick the best action for each; every option
-carries points and a debrief explaining why. Max score 78 (impossible-travel best answer scores 8) — 62+ is
-"SOC-ready", 39+ is "Getting there".
+Ten fictional SOC alerts. Pick the best action for each; every option
+carries points and a debrief explaining why. Max score 98 (impossible-travel best answer scores 8) — 78+ is
+"SOC-ready", 49+ is "Getting there".
 
 | # | Scenario | Teaches | MITRE |
 |---|---|---|---|
@@ -22,3 +22,5 @@ carries points and a debrief explaining why. Max score 78 (impossible-travel bes
 Defensive/educational only; all scenarios are fictional.
 | 7 | Dormant account wakes up | Verify a human reason; MFA alone is not proof | T1078 |
 | 8 | Shadow copies being deleted | Recovery inhibition precedes encryption; isolate now | T1490 |
+| 9 | LSASS dump on a workstation | Isolate; every credential used there is exposed | T1003.001 |
+| 10 | MFA method changed to SMS | Freeze, verify out-of-band, restore strong MFA | T1556.006 |
